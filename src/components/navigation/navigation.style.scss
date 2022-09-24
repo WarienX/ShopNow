@@ -1,0 +1,17 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    margin: 10px;
+    height: 100px;
+}
+
+.navitems {
+    margin: auto 10px;
+
+    .nav-link {
+        margin: 10px;
+    }
+}
