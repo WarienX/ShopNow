@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { createEmailAuthUser } from '../../utils/firebase/firebase.utlis';
+import { createEmailAuthUser, createUserDoc } from '../../utils/firebase/firebase.utlis';
+import CustomButton from '../button/button.component';
 import './sign-up.style.scss';
 
 const initFormFields = {
@@ -34,7 +35,13 @@ const SignUp = () => {
                 try {
                     console.log(formFields);
                     const fbAuthUser = await createEmailAuthUser(formFields);
+                    if (fbAuthUser.user.displayName == null) {
+                        fbAuthUser.user.displayName = displayName;
+                    }
                     console.log(fbAuthUser);
+                    await createUserDoc(fbAuthUser.user);
+                    alert('User Sign Up completed successfully');
+                    resetForm();
                 } catch(err) {
                     alert(err.message)
                 }
@@ -43,6 +50,10 @@ const SignUp = () => {
             alert("Submit all fields");
             return;
         }
+    }
+
+    const resetForm = () => {
+        setFormFields(initFormFields);
     }
 
     return (
@@ -56,7 +67,8 @@ const SignUp = () => {
                 <input id="con-password" name="confirmPassword" className="form-control" type={"password"} placeholder="Confirm Password" 
                     onChange={handleChange} value={confirmPassword} required />
 
-                <button className="btn" type={"submit"}>Sign Up</button>
+                {/* <button className="btn" type={"submit"}>Sign Up</button> */}
+                <CustomButton type={"submit"} label="Sign Up" classType={"default"} className="btn signup"></CustomButton>
             </form>
         </div>
     )
