@@ -6,7 +6,7 @@ import { ReactComponent as ShopLogo} from '../../assets/online-shop-svgrepo-com.
 const NavigationBar = () => {
     return (
         <Fragment>
-            <div className='navbar'>
+            <div className='custom-navbar'>
                 <Link to='/'>
                     <ShopLogo className='logo' />
                 </Link>

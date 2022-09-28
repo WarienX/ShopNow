@@ -1,0 +1,35 @@
+h1 {
+    margin: 20px;
+}
+
+.login-container {
+    background-color: lavender;
+    border-radius: 10px;
+}
+
+#login-form {
+
+    .form-group {
+        margin: 10px 20px;
+    }
+    
+    input {
+        :first-child {
+            margin-top: 20px;
+        }
+        :last-child {
+            margin-bottom: 20px;
+        }
+        padding: 10px;
+    }
+    
+    button {
+        margin: 10px 30px;
+        padding: 10px;
+    }
+
+    .btn.google-signin {
+        background-color: goldenrod;
+        color: white;
+    }
+}

@@ -57,15 +57,24 @@ const SignUp = () => {
     }
 
     return (
-        <div>
+        <div className="signup-container">
             <h1>Sign Up Now</h1>
             <form id="signup-form" onSubmit={submitForm}>
-                <input id="fullname" name="displayName" className="form-control" type={"text"} placeholder="Enter Full Name"
-                    onChange={handleChange} value={displayName} required />
-                <input id="emailid" name="email" className="form-control" type={"email"} placeholder="Enter Email Id" onChange={handleChange} value={email} autoComplete="none" required />
-                <input id="password" name="password" className="form-control" type={"password"} placeholder="Enter Password" onChange={handleChange} value={password} autoComplete="none" required />
-                <input id="con-password" name="confirmPassword" className="form-control" type={"password"} placeholder="Confirm Password" 
-                    onChange={handleChange} value={confirmPassword} required />
+                <div className="form-group">
+                    <input id="fullname" name="displayName" className="form-control" type={"text"} placeholder="Enter Full Name"
+                        onChange={handleChange} value={displayName} required />
+                </div>
+                <div className="form-group">
+                    <input id="emailid" name="email" className="form-control" type={"email"} placeholder="Enter Email Id" onChange={handleChange} value={email} autoComplete="none" required />
+                </div>
+                <div className="form-group">
+                    <input id="password" name="password" className="form-control" type={"password"} placeholder="Enter Password" onChange={handleChange} value={password} autoComplete="none" required />
+                </div>
+                <div className="form-group">
+                    <input id="con-password" name="confirmPassword" className="form-control" type={"password"} placeholder="Confirm Password" 
+                        onChange={handleChange} value={confirmPassword} required />
+                </div>
+                
 
                 {/* <button className="btn" type={"submit"}>Sign Up</button> */}
                 <CustomButton type={"submit"} label="Sign Up" classType={"default"} className="btn signup"></CustomButton>
