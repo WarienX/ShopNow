@@ -1,0 +1,23 @@
+h1 {
+    margin: 20px;
+}
+
+#signup-form {
+    width: 30%;
+    
+    input {
+        :first-child {
+            margin-top: 20px;
+        }
+        :last-child {
+            margin-bottom: 20px;
+        }
+        margin: 10px 30px;
+        padding: 10px;
+    }
+    
+    button {
+        margin: 10px 30px;
+        padding: 10px;
+    }
+}
