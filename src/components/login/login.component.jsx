@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { UserContext } from '../../contexts/user.context';
 import { createUserDoc, signInUserWithEmailPassword, signInWithGooglePopup } from '../../utils/firebase/firebase.utlis';
 import CustomButton from '../button/button.component';
 import './login.style.scss';
@@ -11,6 +12,8 @@ const initFormFields = {
 const LoginForm = () => {
     const [formFields, setFormFields] = useState(initFormFields);
     const { email, password } = formFields;
+
+    const { setCurrentUser } = useContext(UserContext);
 
     const handleChange = (event) => {
         event.preventDefault();
@@ -29,6 +32,7 @@ const LoginForm = () => {
                 try {
                     const resp = await signInUserWithEmailPassword({email, password});
                     console.log(resp);
+                    setCurrentUser(resp.user);
                     alert('User Login completed successfully');
                     resetForm();
                 } catch(err) {
@@ -75,7 +79,7 @@ const LoginForm = () => {
                 </div>
                 <div className="buttons-container">
                     <CustomButton type={"submit"} label="Sign In" classType={"default"} className="btn login"></CustomButton>
-                    <button className='btn google-signin' onClick={signInWithGoogle}>Google Sign In</button>
+                    <button type={"button"} className='btn google-signin' onClick={signInWithGoogle}>Google Sign In</button>
                 </div>
             </form>
         </div>
