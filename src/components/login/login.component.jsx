@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createUserDoc, signInWithGooglePopup } from '../../utils/firebase/firebase.utlis';
+import { createUserDoc, signInUserWithEmailPassword, signInWithGooglePopup } from '../../utils/firebase/firebase.utlis';
 import CustomButton from '../button/button.component';
 import './login.style.scss';
 
@@ -27,11 +27,24 @@ const LoginForm = () => {
         ev.preventDefault();
         if (email.trim() !== "" && password.trim() !== "") {
                 try {
-                    console.log(formFields);
-                    alert('User Sign Up completed successfully');
+                    const resp = await signInUserWithEmailPassword({email, password});
+                    console.log(resp);
+                    alert('User Login completed successfully');
                     resetForm();
                 } catch(err) {
-                    alert(err.message)
+                    switch(err.code) {
+                        case 'auth/missing-email':
+                            alert('Email param missing');
+                            break
+                        case 'auth/wrong-password':
+                            alert('Incorrect Password');
+                            break
+                        case 'auth/user-not-found':
+                            alert('User not found');
+                            break
+                        default:
+                            alert(err.message)
+                    }
                 }
         } else {
             alert("Submit all fields");
@@ -43,7 +56,7 @@ const LoginForm = () => {
         setFormFields(initFormFields);
     }
 
-    const logGoogleUser = async () => {
+    const signInWithGoogle = async () => {
         const resp = await signInWithGooglePopup();
         // console.log(`Google Sign In resp: ${JSON.stringify(resp)}`);
 
@@ -60,8 +73,10 @@ const LoginForm = () => {
                 <div className="form-group">
                     <input id="password" name="password" className="form-control" type={"password"} placeholder="Enter Password" onChange={handleChange} value={password} autoComplete="none" required />
                 </div>
-                <CustomButton type={"submit"} label="Sign In" classType={"default"} className="btn login"></CustomButton>
-                <button className='btn google-signin' onClick={logGoogleUser}>Google Sign In</button>
+                <div className="buttons-container">
+                    <CustomButton type={"submit"} label="Sign In" classType={"default"} className="btn login"></CustomButton>
+                    <button className='btn google-signin' onClick={signInWithGoogle}>Google Sign In</button>
+                </div>
             </form>
         </div>
     )

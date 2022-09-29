@@ -1,7 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 
-import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect } from "firebase/auth";
 
 import { doc, getDoc, getFirestore, setDoc } from "firebase/firestore";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -61,4 +61,10 @@ export const createUserDoc = async (userAuth) => {
 
 export const createEmailAuthUser = async ({ email, password }) => {
     return await createUserWithEmailAndPassword(auth, email, password);
+}
+
+export const signInUserWithEmailPassword = async ({ email, password }) => {
+    console.log(email);
+    console.log(password);
+    return await signInWithEmailAndPassword(auth, email, password);
 }
