@@ -13,5 +13,12 @@
 
     .nav-link {
         margin: 10px;
+        color: #337ab7;
+        cursor: pointer;
+    }
+
+    .nav-link:hover {
+        color: indianred;
+        text-decoration: underline;
     }
 }

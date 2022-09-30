@@ -10,3 +10,13 @@
 .btn.login {
     background-color: magenta;
 }
+
+.btn.google-signin {
+    background-color: goldenrod;
+    color: white;
+}
+
+.btn:hover {
+    background-color: darkslateblue;
+    color: white;
+}

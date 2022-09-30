@@ -3,10 +3,11 @@ import { Link, Outlet } from 'react-router-dom';
 import './navigation.style.scss';
 import { ReactComponent as ShopLogo} from '../../assets/online-shop-svgrepo-com.svg'
 import { UserContext } from '../../contexts/user.context';
+import { signOutUser } from '../../utils/firebase/firebase.utlis';
 
 const NavigationBar = () => {
     const { currentUser } = useContext(UserContext);
-    console.log(currentUser);
+
     return (
         <Fragment>
             <div className='custom-navbar'>
@@ -17,9 +18,17 @@ const NavigationBar = () => {
                     <Link className='nav-link' to='/shop'>
                         SHOP
                     </Link>
-                    <Link className='nav-link' to='/sign-in'>
-                        SIGN IN
-                    </Link>
+                    {
+                        currentUser ? (
+                            <span className='nav-link sign-out' onClick={signOutUser}>
+                                SIGN OUT
+                            </span>
+                        ) : (
+                            <Link className='nav-link sign-in' to='/sign-in'>
+                                SIGN IN
+                            </Link>
+                        )
+                    }
                 </div>
             </div>
             <Outlet />

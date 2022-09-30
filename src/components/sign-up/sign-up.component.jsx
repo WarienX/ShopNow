@@ -75,8 +75,6 @@ const SignUp = () => {
                         onChange={handleChange} value={confirmPassword} required />
                 </div>
                 
-
-                {/* <button className="btn" type={"submit"}>Sign Up</button> */}
                 <CustomButton type={"submit"} label="Sign Up" classType={"default"} className="btn signup"></CustomButton>
             </form>
         </div>
