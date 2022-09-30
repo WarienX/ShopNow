@@ -16,7 +16,19 @@
     color: white;
 }
 
+.btn.add-to-cart {
+    background-color: rebeccapurple;
+    color: white;
+    width: 50%;
+}
+
 .btn:hover {
     background-color: darkslateblue;
+    color: white;
+}
+
+.btn.add-to-cart:hover {
+    background-color: darkcyan;
+    opacity: 0.8;
     color: white;
 }

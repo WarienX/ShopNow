@@ -1,0 +1,18 @@
+.shop-container {
+    background-color: cornsilk;
+}
+
+.shop-list-old {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    padding: 20px 100px;
+}
+
+.shop-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 10px;
+    row-gap: 20px;
+    padding: 20px 100px;
+}
