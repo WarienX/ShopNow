@@ -4,6 +4,7 @@ import './navigation.style.scss';
 import { ReactComponent as ShopLogo} from '../../assets/online-shop-svgrepo-com.svg'
 import { UserContext } from '../../contexts/user.context';
 import { signOutUser } from '../../utils/firebase/firebase.utlis';
+import CartIcon from '../cart-icon/cart-icon.component';
 
 const NavigationBar = () => {
     const { currentUser } = useContext(UserContext);
@@ -29,6 +30,9 @@ const NavigationBar = () => {
                             </Link>
                         )
                     }
+                    <Link to='/'>
+                        <CartIcon className='cart-icon' />
+                    </Link>
                 </div>
             </div>
             <Outlet />
