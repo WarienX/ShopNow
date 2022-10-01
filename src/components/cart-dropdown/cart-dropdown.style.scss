@@ -1,0 +1,43 @@
+.cart-dropdown-container {
+    position: absolute;
+    width: 240px;
+    min-height: 150px;
+    max-height: 340px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0px 0px 5px 5px lightsalmon;
+    background-color: whitesmoke;
+    top: 90px;
+    right: 10px;
+    z-index: 200;
+    border-radius: 10%;
+    opacity: 0.9;
+    margin-top: 10px;
+  
+    .empty-message {
+      font-size: 18px;
+      margin: 20px auto;
+      text-align: center;
+    }
+  
+    .cart-items {
+      max-height: 240px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: hidden;
+      display: none;
+    }
+
+    .cart-items-scroll {
+        overflow-y: scroll !important;
+    }
+  
+    button {
+      margin-top: auto;
+    }
+}
+
+.cart-dropdown-container:hover {
+    opacity: 1;
+}

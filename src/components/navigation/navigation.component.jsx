@@ -5,9 +5,12 @@ import { ReactComponent as ShopLogo} from '../../assets/online-shop-svgrepo-com.
 import { UserContext } from '../../contexts/user.context';
 import { signOutUser } from '../../utils/firebase/firebase.utlis';
 import CartIcon from '../cart-icon/cart-icon.component';
+import CartDropdown from '../cart-dropdown/cart-dropdown.component';
+import { CartContext } from '../../contexts/cart.context';
 
 const NavigationBar = () => {
     const { currentUser } = useContext(UserContext);
+    const { isCartOpen } = useContext(CartContext)
 
     return (
         <Fragment>
@@ -34,6 +37,7 @@ const NavigationBar = () => {
                         <CartIcon className='cart-icon' />
                     </Link>
                 </div>
+                {isCartOpen && <CartDropdown />}
             </div>
             <Outlet />
         </Fragment>
