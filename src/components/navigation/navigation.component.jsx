@@ -10,7 +10,7 @@ import { CartContext } from '../../contexts/cart.context';
 
 const NavigationBar = () => {
     const { currentUser } = useContext(UserContext);
-    const { isCartOpen } = useContext(CartContext)
+    const { isCartOpen } = useContext(CartContext);
 
     return (
         <Fragment>
