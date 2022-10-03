@@ -15,24 +15,6 @@
     opacity: 0.9;
     margin-top: 10px;
   
-    .empty-message {
-      font-size: 18px;
-      margin: 20px auto;
-      text-align: center;
-    }
-  
-    .cart-items {
-      max-height: 240px;
-      display: flex;
-      flex-direction: column;
-      overflow-y: hidden;
-      display: none;
-    }
-
-    .cart-items-scroll {
-        overflow-y: scroll !important;
-    }
-  
     button {
       margin-top: auto;
     }

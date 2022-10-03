@@ -1,0 +1,16 @@
+.empty-message {
+    font-size: 18px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.cart-items-container {
+    max-height: 240px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+.cart-items-scroll {
+    overflow-y: scroll !important;
+}

@@ -11,7 +11,7 @@ const CartIcon = () => {
     return (
         <div className='cart-icon-container' onClick={displayCart}>
             <ShoppingIcon className='cart-icon' />
-            <span>20</span>
+            <span>0</span>
         </div>
     )
 }
