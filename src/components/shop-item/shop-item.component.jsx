@@ -19,7 +19,7 @@ const ShopItem = ({prod}) => {
                 <img alt={`${prod.name}`} src={`${prod.imageUrl}`} />
                 <div className='footer'>
                     <span className='prod-title'>{prod.name}</span>
-                    <span className='prod-price'>Price: {prod.price}</span>
+                    <span className='prod-price'>Price: ₹{prod.price}</span>
                 </div>
             </div>
             <CustomButton type={"button"} className='btn add-to-cart' label="Add To Cart" onClick={addToCartListener(prod)}></CustomButton>

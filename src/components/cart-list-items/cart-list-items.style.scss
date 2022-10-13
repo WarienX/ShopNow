@@ -8,7 +8,17 @@
     max-height: 240px;
     display: flex;
     flex-direction: column;
-    overflow-y: hidden;
+    overflow-y: scroll;
+}
+
+.cart-items-container::-webkit-scrollbar {
+    width: 4px;
+}
+.cart-items-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.cart-items-container::-webkit-scrollbar-thumb {
+    background: lightblue;
 }
 
 .cart-items-scroll {
