@@ -5,6 +5,8 @@ export const CartContext = createContext({
     setIsCartOpen: () => {},
     cartItems: [],
     addToCart: () => {},
+    deleteCartItem: () => {},
+    deleteItem: () => {},
     getCartLength: () => {}
 })
 
@@ -34,6 +36,36 @@ export const CartProvider = ({children}) => {
         getCartLength();
     }
 
+    const deleteCartItem = (item) => {
+        let selItemPos = cartItems.findIndex(cartitem => cartitem.id === item.id);
+        if (selItemPos >= 0) {
+            if (cartItems[selItemPos].quantity > 1) {
+                cartItems[selItemPos].quantity -= 1;
+            } else {
+                // alert('Min. Quantity 1 required else delete item');
+                let resp = prompt('Are you sure you want to delete this item? Y or N');
+                if (resp.toLowerCase() === 'y') {
+                    deleteItem(item);
+                } else {
+                    alert('Item not deleted');
+                }
+            }
+        } else {
+            alert('Item not found');
+        }
+        getCartLength();
+    }
+
+    const deleteItem = (item) => {
+        let selItemPos = cartItems.findIndex(cartitem => cartitem.id === item.id);
+        if (selItemPos >= 0) {
+            cartItems.splice(selItemPos, 1);
+        } else {
+            alert('Item not found');
+        }
+        getCartLength();
+    }
+
     const getCartLength = () => {
         let cartLen = 0;
 
@@ -44,7 +76,7 @@ export const CartProvider = ({children}) => {
         // return cartLength;
     }
 
-    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart, cartLength};
+    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart, deleteCartItem, deleteItem, cartLength};
 
     return (
         <CartContext.Provider value={value}>{children}</CartContext.Provider>

@@ -19,7 +19,7 @@
     }
     
     h2 {
-        font-size: large;
+        font-size: x-large;
         margin: auto 5px;
     }
 
@@ -29,9 +29,15 @@
 
     .item-quantity, span, .delete {
         margin: auto 5px;
+        font-size: large;
+        text-align: center;
     }
 
-    .delete {
-        height: 30px;
+    .delete{
+        height: 20px;
+    }
+
+    .up, .down {
+        max-height: 15px;
     }
 }
