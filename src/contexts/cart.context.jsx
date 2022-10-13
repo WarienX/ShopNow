@@ -14,6 +14,7 @@ export const CartProvider = ({children}) => {
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [cartItems, setCartItems] = useState([]);
     const [cartLength, setCartLength] = useState(0);
+    const [cartTotal, setCartTotal] = useState(0);
 
     const addToCart = (item) => {
         console.log(`Add To cart item ${JSON.stringify(item)}`);
@@ -43,7 +44,7 @@ export const CartProvider = ({children}) => {
                 cartItems[selItemPos].quantity -= 1;
             } else {
                 // alert('Min. Quantity 1 required else delete item');
-                let resp = prompt('Are you sure you want to delete this item? Y or N');
+                let resp = prompt('Are you sure you want to delete this item? Y or N','N');
                 if (resp.toLowerCase() === 'y') {
                     deleteItem(item);
                 } else {
@@ -68,15 +69,20 @@ export const CartProvider = ({children}) => {
 
     const getCartLength = () => {
         let cartLen = 0;
+        let totalAmount = 0;
 
         cartItems.map(item => {
             return cartLen += item.quantity;
         });
         setCartLength(cartLen);
-        // return cartLength;
+
+        cartItems.map(item => {
+            return totalAmount += (item.quantity * item.price);
+        });
+        setCartTotal(totalAmount);
     }
 
-    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart, deleteCartItem, deleteItem, cartLength};
+    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart, deleteCartItem, deleteItem, cartLength, cartTotal};
 
     return (
         <CartContext.Provider value={value}>{children}</CartContext.Provider>

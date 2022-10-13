@@ -5,7 +5,7 @@ import './checkout.style.scss';
 
 const Checkout = () => {
 
-    const { cartItems } = useContext(CartContext);
+    const { cartItems, cartTotal } = useContext(CartContext);
 
     return (
         <div className='checkout-container row'>
@@ -19,6 +19,7 @@ const Checkout = () => {
                         )) : <div className='empty-message'>NO ITEMS ADDED TO CART</div>
                     }
                 </div>
+                <div className='total'>Total: ₹{cartTotal}</div>
             </div>
             <div className='col-md-1'></div>
         </div>
