@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import './app.style.scss';
+import Checkout from './components/checkout/checkout.component';
 import NavigationBar from './components/navigation/navigation.component';
 import Home from './routes/home/home.component';
 import ShopNow from './routes/shop/shop.component';
@@ -12,6 +13,7 @@ const App = () => {
         <Route index element={<Home />} />
         <Route path='shop' element={<ShopNow />} />
         <Route path='sign-in' element={<SignIn />} />
+        <Route path='checkout' element={<Checkout />} />
       </Route>
     </Routes>
   );
