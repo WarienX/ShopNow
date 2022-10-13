@@ -4,14 +4,18 @@ export const CartContext = createContext({
     isCartOpen: false,
     setIsCartOpen: () => {},
     cartItems: [],
-    addItemToCart: () => {}
+    addToCart: () => {},
+    getCartLength: () => {}
 })
 
 export const CartProvider = ({children}) => {
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [cartItems, setCartItems] = useState([]);
+    const [cartLength, setCartLength] = useState(0);
 
     const addToCart = (item) => {
+        console.log(`Add To cart item ${JSON.stringify(item)}`);
+        console.log(`cart item length ${JSON.stringify(cartItems.length)}`);
         if (cartItems.length === 0) {
             item.quantity = 1;
             cartItems.push(item);
@@ -27,9 +31,20 @@ export const CartProvider = ({children}) => {
                 setCartItems(cartItems);
             }
         }
+        getCartLength();
     }
 
-    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart};
+    const getCartLength = () => {
+        let cartLen = 0;
+
+        cartItems.map(item => {
+            return cartLen += item.quantity;
+        });
+        setCartLength(cartLen);
+        // return cartLength;
+    }
+
+    const value = {isCartOpen, setIsCartOpen, cartItems, addToCart, cartLength};
 
     return (
         <CartContext.Provider value={value}>{children}</CartContext.Provider>

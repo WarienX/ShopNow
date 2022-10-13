@@ -6,10 +6,6 @@ import ShopItem from '../../components/shop-item/shop-item.component';
 const ShopNow = () => {
     const { products } = useContext(ProductsContext);
 
-    const addToCartListener = (prod) => {
-        console.log(`Selected item ${prod.name}`);
-    }
-
     return (
         <div className='shop-container row'>
             <div className='col-md-1'></div>
@@ -17,7 +13,7 @@ const ShopNow = () => {
                 <div className='shop-list'>
                     {
                         products.map(prod => (
-                            <ShopItem key={prod.id} prod={prod} onClickListener={addToCartListener(prod)} />
+                            <ShopItem key={prod.id} prod={prod} />
                         ))
                     }
                 </div>

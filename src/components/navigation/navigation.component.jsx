@@ -33,7 +33,7 @@ const NavigationBar = () => {
                             </Link>
                         )
                     }
-                    <Link to='/'>
+                    <Link to='#'>
                         <CartIcon className='cart-icon' />
                     </Link>
                 </div>

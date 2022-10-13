@@ -4,14 +4,14 @@ import { useContext } from 'react';
 import { CartContext } from '../../contexts/cart.context';
 
 const CartIcon = () => {
-    const { isCartOpen, setIsCartOpen } = useContext(CartContext);
+    const { isCartOpen, setIsCartOpen, cartLength } = useContext(CartContext);
 
     const displayCart = () => setIsCartOpen(!isCartOpen);
 
     return (
         <div className='cart-icon-container' onClick={displayCart}>
             <ShoppingIcon className='cart-icon' />
-            <span>0</span>
+            <span>{cartLength}</span>
         </div>
     )
 }

@@ -1,7 +1,18 @@
+import { useContext } from 'react';
+import { CartContext } from '../../contexts/cart.context';
 import CustomButton from '../button/button.component';
 import './shop-item.style.scss';
 
-const ShopItem = ({prod, onClickListener}) => {
+const ShopItem = ({prod}) => {
+    const { addToCart } = useContext(CartContext);
+
+    const addToCartListener = (prod) => {
+        return () => {
+            console.log(`Selected item ${prod.name}`);
+            addToCart(prod);
+        }
+    }
+
     return (
         <div className='shop-item'>
             <div className='shop-item-child'>
@@ -11,7 +22,7 @@ const ShopItem = ({prod, onClickListener}) => {
                     <span className='prod-price'>Price: {prod.price}</span>
                 </div>
             </div>
-            <CustomButton type={"button"} className='btn add-to-cart' label="Add To Cart" onClick={onClickListener}></CustomButton>
+            <CustomButton type={"button"} className='btn add-to-cart' label="Add To Cart" onClick={addToCartListener(prod)}></CustomButton>
         </div>
     )
 }
