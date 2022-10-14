@@ -15,7 +15,7 @@ const Checkout = () => {
                 <div className='checkout-items-container'>
                     {
                         cartItems.length > 0 ? cartItems.map(prod => (
-                            <CheckoutItem key={prod.id} prod={prod} />
+                            <CheckoutItem key={prod.pk} prod={prod} />
                         )) : <div className='empty-message'>NO ITEMS ADDED TO CART</div>
                     }
                 </div>

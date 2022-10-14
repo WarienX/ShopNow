@@ -24,7 +24,7 @@ export const CartProvider = ({children}) => {
             cartItems.push(item);
             setCartItems(cartItems);
         } else {
-            let selItemPos = cartItems.findIndex(cartitem => cartitem.id === item.id);
+            let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
             if (selItemPos >= 0) {
                 cartItems[selItemPos].quantity += 1;
                 setCartItems(cartItems);
@@ -38,7 +38,7 @@ export const CartProvider = ({children}) => {
     }
 
     const deleteCartItem = (item) => {
-        let selItemPos = cartItems.findIndex(cartitem => cartitem.id === item.id);
+        let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
         if (selItemPos >= 0) {
             if (cartItems[selItemPos].quantity > 1) {
                 cartItems[selItemPos].quantity -= 1;
@@ -58,7 +58,7 @@ export const CartProvider = ({children}) => {
     }
 
     const deleteItem = (item) => {
-        let selItemPos = cartItems.findIndex(cartitem => cartitem.id === item.id);
+        let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
         if (selItemPos >= 0) {
             cartItems.splice(selItemPos, 1);
         } else {
@@ -77,7 +77,7 @@ export const CartProvider = ({children}) => {
         setCartLength(cartLen);
 
         cartItems.map(item => {
-            return totalAmount += (item.quantity * item.price);
+            return totalAmount += (item.quantity * item.price.value);
         });
         setCartTotal(totalAmount);
     }

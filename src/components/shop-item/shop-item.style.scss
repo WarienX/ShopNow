@@ -25,16 +25,19 @@
             display: flex;
             justify-content: space-evenly;
             margin-bottom: 20px;
+            flex-direction: column;
         }
 
         .prod-title {
             font-size: large;
             color: blueviolet;
+            text-align: center;
         }
 
         .prod-price {
             font-size: large;
             color: forestgreen;
+            text-align: center;
         }
     }
 

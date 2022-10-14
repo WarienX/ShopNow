@@ -10,9 +10,9 @@ const CheckoutItem = ({prod}) => {
     const { addToCart, deleteCartItem, deleteItem } = useContext(CartContext);
 
     return (
-        <div className='checkout-item'>
+        <div className='checkout-item' key={prod.pk}>
             <div className='checkout-image'>
-                <img alt={`${prod.name}`} src={`${prod.imageUrl}`} />
+                <img alt={`${prod.name}`} src={`${prod.images[0].url}`} />
             </div>
             <h2 className='item-name'>{prod.name}</h2>
             <div className='item-quantity'>
@@ -20,7 +20,7 @@ const CheckoutItem = ({prod}) => {
                 <span>{prod.quantity}</span>
                 <DownArrow className='pointer down' onClick={() => deleteCartItem(prod)} />
             </div>
-            <span>₹{prod.price}</span>
+            <span>₹{prod.price.value}</span>
             <DeleteIcon className='delete pointer' onClick={() => deleteItem(prod)} />
         </div>
     )

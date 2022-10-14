@@ -14,12 +14,12 @@ const ShopItem = ({prod}) => {
     }
 
     return (
-        <div className='shop-item'>
+        <div className='shop-item' key={prod.pk}>
             <div className='shop-item-child'>
-                <img alt={`${prod.name}`} src={`${prod.imageUrl}`} />
+                <img alt={`${prod.name}`} src={`${prod.images[0].url}`} />
                 <div className='footer'>
                     <span className='prod-title'>{prod.name}</span>
-                    <span className='prod-price'>Price: ₹{prod.price}</span>
+                    <span className='prod-price'>Price: ₹{prod.price.value}</span>
                 </div>
             </div>
             <CustomButton type={"button"} className='btn add-to-cart' label="Add To Cart" onClick={addToCartListener(prod)}></CustomButton>
