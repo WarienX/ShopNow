@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 
 import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut } from "firebase/auth";
 
-import { doc, getDoc, getFirestore, setDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, getFirestore, query, setDoc, writeBatch } from "firebase/firestore";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -32,6 +32,50 @@ export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider)
 export const signInWithGoogleRedirect = () => signInWithRedirect(auth, googleProvider);
 
 export const db = getFirestore();
+
+// To create new collection and add items to collection
+export const createShopItemsCollection = async (collectionKey, collectionToAdd) => {
+    const collectionRef = collection(db, collectionKey);
+
+    const batch = writeBatch(db);
+
+    collectionToAdd.forEach((item) => {
+        const docRef = doc(collectionRef, item.categoryCode.toLowerCase());
+        batch.set(docRef, item);
+    });
+
+    await batch.commit();
+    console.log('Done');
+}
+
+// To get categories collection and items
+export const getShopCategoriesDocs = async () => {
+    const collectionRef = collection(db, 'categories');
+
+    const q = query(collectionRef);
+    const querySnapshot = await getDocs(q);
+    const categoryList = [];
+
+    /* const categoryList = querySnapshot.docs.reduce((acc, doc) => {
+        const { title, imageUrl, items, categoryCode, rangeFacets } = doc.data();
+        acc[categoryCode] = {
+            title, imageUrl, items, categoryCode, priceRange: rangeFacets[0]
+        }
+
+        categories.push(acc[categoryCode]);
+        
+        return categories;
+    }, {}); */
+    
+    querySnapshot.docs.forEach((doc) => {
+        const { title, imageUrl, items, categoryCode, rangeFacets } = doc.data();
+        categoryList.push({
+            title, imageUrl, items, categoryCode, priceRange: rangeFacets[0]
+        });
+    })
+
+    return categoryList;
+}
 
 export const createUserDoc = async (userAuth) => {
     const userDocRef = doc(db, 'users', userAuth.uid);
