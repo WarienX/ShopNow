@@ -1,0 +1,43 @@
+.checkout-item {
+    display: flex;
+    flex-direction: row;
+    margin: 0px 2px 15px;
+    border-top: 2px groove gray;
+    justify-content: space-evenly;
+
+    .checkout-image {
+        border-radius: 20%;
+        box-shadow: 0px 0px 5px 5px lightblue;
+        padding: 20px;
+        margin: 20px 0px;
+        background-color: white;
+
+        img {
+            height: 150px;
+            border-radius: 20%;
+        }
+    }
+    
+    h2 {
+        font-size: x-large;
+        margin: auto 5px;
+    }
+
+    .item-name {
+        min-width: 150px;
+    }
+
+    .item-quantity, span, .delete {
+        margin: auto 5px;
+        font-size: large;
+        text-align: center;
+    }
+
+    .delete{
+        height: 20px;
+    }
+
+    .up, .down {
+        max-height: 15px;
+    }
+}

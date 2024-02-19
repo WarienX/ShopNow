@@ -1,0 +1,28 @@
+.cart-item {
+    display: flex;
+    flex-direction: row;
+    margin: 0px 2px 5px;
+    border: 1px solid gray;
+
+    .item-image {
+        max-height: fit-content;
+        padding: 5px;
+
+        img {
+            height: 50px;
+        }
+    }
+    
+    .item-data {
+        padding: 5px;
+    
+        h2 {
+            font-size: medium;
+            margin: 0px 5px 5px;
+        }
+    
+        span {
+            margin: 5px;
+        }
+    }
+}

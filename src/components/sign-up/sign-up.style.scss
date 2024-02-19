@@ -1,0 +1,29 @@
+h1 {
+    margin: 20px;
+}
+
+.signup-container {
+    background-color: antiquewhite;
+    border-radius: 10px;
+}
+
+#signup-form {
+
+    .form-group {
+        margin: 10px 20px;
+    }
+    
+    input {
+        :first-child {
+            margin-top: 20px;
+        }
+        :last-child {
+            margin-bottom: 20px;
+        }
+    }
+    
+    button {
+        margin: 10px 30px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,29 @@
+.checkout-container {
+    background-color: cornsilk;
+
+    .title, .checkout-items-container, .total {
+        margin: 20px auto;
+        max-width: 50%;
+    }
+
+    .total {
+        text-align: end;
+        font-size: x-large;
+    }
+
+    .checkout-items-container {
+        overflow-y: scroll;
+        max-height: 600px;
+        padding-top: 15px;
+    }
+
+    .checkout-items-container::-webkit-scrollbar {
+        width: 4px;
+    }
+    .checkout-items-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .checkout-items-container::-webkit-scrollbar-thumb {
+        background: lightblue;
+    }
+}

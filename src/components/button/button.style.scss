@@ -1,0 +1,40 @@
+.btn {
+    color: white;
+    font-size: medium;
+}
+
+.btn.signup {
+    background-color: cornflowerblue;
+}
+
+.btn.login {
+    background-color: magenta;
+}
+
+.btn.google-signin {
+    background-color: goldenrod;
+    color: white;
+}
+
+.btn.add-to-cart {
+    background-color: rebeccapurple;
+    color: white;
+    width: 50%;
+}
+
+.btn.go-to-checkout {
+    background-color: rebeccapurple;
+    color: white;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: darkslateblue;
+    color: white;
+}
+
+.btn.add-to-cart:hover {
+    background-color: darkcyan;
+    opacity: 0.8;
+    color: white;
+}

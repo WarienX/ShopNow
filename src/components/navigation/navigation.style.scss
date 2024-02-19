@@ -1,0 +1,24 @@
+.custom-navbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    margin: 10px;
+    height: 100px;
+}
+
+.navitems {
+    margin: auto 10px;
+
+    .nav-link {
+        margin: 10px;
+        color: #337ab7;
+        cursor: pointer;
+    }
+
+    .nav-link:hover {
+        color: indianred;
+        text-decoration: underline;
+    }
+}

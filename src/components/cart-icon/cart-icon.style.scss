@@ -1,0 +1,17 @@
+.cart-icon-container {
+    position: relative;
+    display: inline-block;
+
+    span {
+        position: absolute;
+        font-size: 15px;
+        font-weight: bold;
+        right: 20px;
+        top: 8px;
+        color: white;
+    }
+}
+
+.cart-icon {
+    height: 50px;
+}
