@@ -20,21 +20,23 @@ export const CartProvider = ({children}) => {
         console.log(`Add To cart item ${JSON.stringify(item)}`);
         console.log(`cart item length ${JSON.stringify(cartItems.length)}`);
         if (cartItems.length === 0) {
-            item.quantity = 1;
-            cartItems.push(item);
-            setCartItems(cartItems);
+            setItemInCart(item);
         } else {
             let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
             if (selItemPos >= 0) {
                 cartItems[selItemPos].quantity += 1;
                 setCartItems(cartItems);
             } else {
-                item.quantity = 1;
-                cartItems.push(item);
-                setCartItems(cartItems);
+                setItemInCart(item);
             }
         }
         getCartLength();
+    }
+
+    const setItemInCart = (item) => {
+        item.quantity = 1;
+        cartItems.push(item);
+        setCartItems(cartItems);
     }
 
     const deleteCartItem = (item) => {
