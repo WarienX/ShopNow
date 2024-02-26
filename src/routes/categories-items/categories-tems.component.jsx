@@ -1,4 +1,4 @@
-import { Fragment, useContext, useEffect, useState } from "react";
+import { Fragment, useContext, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ShopItem from "../../components/shop-item/shop-item.component";
 import { ProductsContext } from "../../contexts/products.context";
@@ -15,7 +15,7 @@ const CategoriesItems = () => {
     })
 
     return (
-        categoriesList.filter((catg) => catg.title.toLowerCase() == category).map((category) => (
+        categoriesList.filter((catg) => catg.title.toLowerCase() === category).map((category) => (
             <Fragment key={category.categoryCode}>
                 <h2 key={category.categoryCode} className="category-title"><span>{category.title.toUpperCase()}</span></h2>
                 <div className='shop-list'>
