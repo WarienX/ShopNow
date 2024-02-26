@@ -10,6 +10,7 @@ const ShopItem = ({prod}) => {
         return () => {
             console.log(`Selected item ${prod.name}`);
             addToCart(prod);
+            window.scrollTo(0, 0);
         }
     }
 

@@ -11,8 +11,8 @@ const CategoriesPreview = () => {
             <div className='col-md-1'></div>
             <div className='col-md-10'>
                 {
-                    categoriesList.map((category) => (
-                        <CategoryPreview category={category} />
+                    categoriesList.map((category, index) => (
+                        <CategoryPreview key={index} category={category} />
                     ))
                 }
             </div>
