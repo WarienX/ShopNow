@@ -79,10 +79,10 @@ export const getShopCategoriesDocs = async () => {
 
 export const createUserDoc = async (userAuth) => {
     const userDocRef = doc(db, 'users', userAuth.uid);
-    console.log(`User Doc ref: ${JSON.stringify(userDocRef)}`);
+    // console.log(`User Doc ref: ${JSON.stringify(userDocRef)}`);
 
     const userSnapshot = await getDoc(userDocRef);
-    console.log(userSnapshot);
+    // console.log(userSnapshot);
 
     if (!userSnapshot.exists()) {
         const { uid, displayName, email } = userAuth;
