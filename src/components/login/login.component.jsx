@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { createUserDoc, signInUserWithEmailPassword, signInWithGooglePopup } from '../../utils/firebase/firebase.utlis';
 import CustomButton from '../button/button.component';
 import './login.style.scss';
@@ -9,6 +10,7 @@ const initFormFields = {
 }
 
 const LoginForm = () => {
+    const navigate = useNavigate();
     const [formFields, setFormFields] = useState(initFormFields);
     const { email, password } = formFields;
 
@@ -31,6 +33,7 @@ const LoginForm = () => {
                     console.log(resp);
                     alert('User Login successful');
                     resetForm();
+                    navigate('/');
                 } catch(err) {
                     switch(err.code) {
                         case 'auth/missing-email':
@@ -61,6 +64,7 @@ const LoginForm = () => {
         // console.log(`Google Sign In resp: ${JSON.stringify(resp)}`);
         
         createUserDoc(resp.user);
+        navigate('/');
     }
 
     return (

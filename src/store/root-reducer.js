@@ -1,7 +1,9 @@
 import { combineReducers } from 'redux';
 
-import { userDataReducer } from './user/user.reducer'
+import { userDataReducer } from './user/user.reducer';
+import { categoriesReducer } from './categories/category.reducer';
 
 export const rootReducer = combineReducers({
-    user: userDataReducer
+    user: userDataReducer,
+    categories: categoriesReducer
 })
