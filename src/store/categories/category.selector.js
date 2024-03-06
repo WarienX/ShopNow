@@ -1,0 +1,1 @@
+export const selectCategoriesList = (state) => state.categories.categoriesList

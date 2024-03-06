@@ -1,11 +1,12 @@
 import './categories-preview.style.scss';
 
-import { useContext } from 'react';
-import { ProductsContext } from '../../contexts/products.context';
 import CategoryPreview from '../../components/category-preview/category-preview.component';
+import { useSelector } from 'react-redux';
+import { selectCategoriesList } from '../../store/categories/category.selector';
 
 const CategoriesPreview = () => {
-    const { categoriesList } = useContext(ProductsContext);
+    // const { categoriesList } = useContext(ProductsContext);
+    const categoriesList = useSelector(selectCategoriesList);
     return (
         <div className='category-container row'>
             <div className='col-md-1'></div>

@@ -1,13 +1,16 @@
-import { Fragment, useContext, useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ShopItem from "../../components/shop-item/shop-item.component";
-import { ProductsContext } from "../../contexts/products.context";
+// import { ProductsContext } from "../../contexts/products.context";
 import './categories-items.style.scss';
+import { useSelector } from 'react-redux';
+import { selectCategoriesList } from '../../store/categories/category.selector';
 
 const CategoriesItems = () => {
     const { category } = useParams()
 
-    const { categoriesList } = useContext(ProductsContext);
+    // const { categoriesList } = useContext(ProductsContext);
+    const categoriesList = useSelector(selectCategoriesList);
 
     useEffect(() => {
         // console.log(`categoriesList ${JSON.stringify(categoriesList)}`)
