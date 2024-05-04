@@ -1,16 +1,16 @@
-import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CartContext } from '../../contexts/cart.context';
 import CustomButton from '../button/button.component';
 import CartListItems from '../cart-list-items/cart-list-items.component';
 import './cart-dropdown.style.scss';
+import { setIsCartOpen } from '../../store/cart/cart.action';
+import { useDispatch } from 'react-redux';
 
 const CartDropdown = () => {
     const navigate = useNavigate();
-    const { setIsCartOpen } = useContext(CartContext);
+    const dispatch = useDispatch();
 
     const goToCheckout = () => {
-        setIsCartOpen(false);
+        dispatch(setIsCartOpen(false));
         navigate('/checkout');
     }
 

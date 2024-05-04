@@ -1,15 +1,18 @@
-import { useContext } from 'react';
-import { CartContext } from '../../contexts/cart.context';
+import { addItemToCart } from '../../store/cart/cart.action';
+import { selectCartItems } from '../../store/cart/cart.selector';
 import CustomButton from '../button/button.component';
 import './shop-item.style.scss';
+import { useDispatch, useSelector } from 'react-redux'; // useDispatch,
 
 const ShopItem = ({prod}) => {
-    const { addToCart } = useContext(CartContext);
+    // const { addToCart } = useContext(CartContext);
+    const cartItems = useSelector(selectCartItems);
+    const dispatch = useDispatch();
 
     const addToCartListener = (prod) => {
         return () => {
             console.log(`Selected item ${prod.name}`);
-            addToCart(prod);
+            dispatch(addItemToCart(cartItems, prod));
             window.scrollTo(0, 0);
         }
     }

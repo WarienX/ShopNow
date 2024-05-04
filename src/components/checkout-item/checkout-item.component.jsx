@@ -2,12 +2,15 @@ import './checkout-item.style.scss';
 import {ReactComponent as UpArrow} from '../../assets/up-arrow.svg';
 import {ReactComponent as DownArrow} from '../../assets/down-arrow.svg';
 import {ReactComponent as DeleteIcon} from '../../assets/delete2.svg';
-import { useContext } from 'react';
-import { CartContext } from '../../contexts/cart.context';
+import { addItemToCart, deleteItemFromCart } from '../../store/cart/cart.action';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectCartItems } from '../../store/cart/cart.selector';
 
 const CheckoutItem = ({prod}) => {
 
-    const { addToCart, deleteCartItem, deleteItem } = useContext(CartContext);
+    // const { addToCart, deleteCartItem, deleteItem } = useContext(CartContext);
+    const cartItems = useSelector(selectCartItems);
+    const dispatch = useDispatch()
 
     return (
         <div className='checkout-item' key={prod.pk}>
@@ -16,12 +19,12 @@ const CheckoutItem = ({prod}) => {
             </div>
             <h2 className='item-name'>{prod.name}</h2>
             <div className='item-quantity'>
-                <UpArrow className='pointer up' onClick={() => addToCart(prod)} />
+                <UpArrow className='pointer up' onClick={() => dispatch(addItemToCart(cartItems, prod))} />
                 <span>{prod.quantity}</span>
-                <DownArrow className='pointer down' onClick={() => deleteCartItem(prod)} />
+                <DownArrow className='pointer down' onClick={() => dispatch(deleteItemFromCart(cartItems, prod, false))} />
             </div>
             <span>₹{prod.price.value}</span>
-            <DeleteIcon className='delete pointer' onClick={() => deleteItem(prod)} />
+            <DeleteIcon className='delete pointer' onClick={() => dispatch(deleteItemFromCart(cartItems, prod, true))} />
         </div>
     )
 }

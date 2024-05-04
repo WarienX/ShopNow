@@ -1,11 +1,13 @@
-import { useContext } from 'react';
-import { CartContext } from '../../contexts/cart.context';
 import CartItem from '../cart-item/cart-item.component';
 import './cart-list-items.style.scss';
+import { useSelector } from 'react-redux';
+import { selectCartItems, selectIsCartOpen } from '../../store/cart/cart.selector';
 
 const CartListItems = () => {
 
-    const { isCartOpen, cartItems } = useContext(CartContext);
+    // const { isCartOpen, cartItems } = useContext(CartContext);
+    const isCartOpen = useSelector(selectIsCartOpen);
+    const cartItems = useSelector(selectCartItems);
 
     return (
         <div className='cart-items-container'>
