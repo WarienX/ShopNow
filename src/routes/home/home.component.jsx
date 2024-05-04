@@ -19,7 +19,7 @@ const Home = () => {
     }
 
     getCategories();
-  },[]);
+  });
 
   return (
     <div className="App">
