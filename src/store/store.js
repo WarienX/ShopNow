@@ -4,20 +4,7 @@ import storage from 'redux-persist/lib/storage';
 
 import { rootReducer } from './root-reducer';
 import { persistReducer, persistStore } from 'redux-persist';
-
-const loggerMiddleware = (store) => (next) => (action) => {
-    if (!action.type) {
-        return next(action);
-    }
-
-    console.log(`Type: ${action.type}`);
-    console.log(`Payload: ${action.payload}`);
-    console.log(`currentState: ${JSON.stringify(store.getState())}`);
-
-    next(action);
-
-    console.log(`Next State: ${JSON.stringify(store.getState())}`);
-}
+import { loggerMiddleware } from './middleware/logger';
 
 const persistConfig = {
     key: 'root',
@@ -27,7 +14,7 @@ const persistConfig = {
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-const middlewares = [loggerMiddleware]
+const middlewares = [process.env.NODE_ENV !== "production" && loggerMiddleware].filter(Boolean);
 // const composedEnhancers = compose(applyMiddleware(...middlewares))
 
 export const store = configureStore({
