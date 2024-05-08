@@ -1,4 +1,3 @@
-// import { compose, applyMiddleware } from 'redux';
 import { configureStore } from '@reduxjs/toolkit';
 import storage from 'redux-persist/lib/storage';
 
@@ -20,7 +19,10 @@ const middlewares = [process.env.NODE_ENV !== "production" && loggerMiddleware, 
 
 export const store = configureStore({
     reducer: persistedReducer,
-    middleware: () => middlewares
+    // middleware: () => middlewares
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware({
+        serializableCheck: false
+    }).concat(middlewares)
 });
 
 export const persistor = persistStore(store);

@@ -8,7 +8,7 @@ import NavigationBar from './components/navigation/navigation.component';
 import Home from './routes/home/home.component';
 import ShopNow from './routes/shop/shop.component';
 import SignIn from './routes/sign-in/sign-in.component';
-import { setCurrentUser } from "./store/user/user.action"
+import { setCurrentUser } from "./store/user/user.reducer";
 
 const App = () => {
   const dispatch = useDispatch();

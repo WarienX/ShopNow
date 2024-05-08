@@ -8,7 +8,7 @@ const CategoriesPreview = () => {
     // const { categoriesList } = useContext(ProductsContext);
     const categoriesList = useSelector(selectCategoriesList);
     return (
-        <div className='category-container row'>
+        <div className='row category-container'>
             <div className='col-md-1'></div>
             <div className='col-md-10'>
                 {
