@@ -1,4 +1,6 @@
-import { CATEGORIES_ACTION_TYPES } from './category.types'
+import { createSlice } from "@reduxjs/toolkit";
+import { getShopCategoriesDocs } from "../../utils/firebase/firebase.utlis";
+// import { CATEGORIES_ACTION_TYPES } from './category.types'
 
 export const CATEGORIES_INIT_STATE = {
     categoriesList: [],
@@ -6,28 +8,37 @@ export const CATEGORIES_INIT_STATE = {
     error: null
 }
 
-export const categoriesReducer = (state = CATEGORIES_INIT_STATE, action) => {
-    const { type, payload } = action;
+export const categoriesSlice = createSlice({
+    name: 'categories',
+    initialState: CATEGORIES_INIT_STATE,
+    reducers: {
+        getCategoriesListStart(state) {
+            state.isLoading = true;
+        },
+        getCategoriesListSuccess(state,action) {
+            state.categoriesList = action.payload;
+            state.isLoading = false;
+        },
+        getCategoriesListFailed(state,action) {
+            state.error = action.payload;
+            state.isLoading = false;
+        }
+    }
+})
 
-    switch(type) {
-        case CATEGORIES_ACTION_TYPES.GET_CATEGORIES_LIST_START:
-            return {
-                ...state,
-                isLoading: true
-            };
-        case CATEGORIES_ACTION_TYPES.GET_CATEGORIES_LIST_SUCCESS:
-            return {
-                ...state,
-                categoriesList: payload,
-                isLoading: false
-            };
-        case CATEGORIES_ACTION_TYPES.GET_CATEGORIES_LIST_FAILED:
-            return {
-                ...state,
-                error: payload,
-                isLoading: false
-            };
-        default:
-            return state;
+export const { getCategoriesListStart, getCategoriesListSuccess, getCategoriesListFailed } = categoriesSlice.actions;
+
+export const getCategoriesListAsync = () => {
+    return async function(dispatch) {
+        dispatch(getCategoriesListStart());
+        try {
+            const categoriesList = await getShopCategoriesDocs();
+            console.log(categoriesList);
+            dispatch(getCategoriesListSuccess(categoriesList));
+        } catch (error) {
+            dispatch(getCategoriesListFailed(error));
+        }
     }
 }
+
+export const categoriesReducer = categoriesSlice.reducer;
