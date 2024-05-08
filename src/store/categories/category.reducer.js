@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { getShopCategoriesDocs } from "../../utils/firebase/firebase.utlis";
-// import { CATEGORIES_ACTION_TYPES } from './category.types'
 
 export const CATEGORIES_INIT_STATE = {
     categoriesList: [],
