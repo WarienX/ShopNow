@@ -2,8 +2,8 @@ import './spinner.style.scss';
 
 const Spinner = () => {
     return (
-        <div class="spinner-body">
-            <div class="loader"></div>
+        <div className="spinner-body">
+            <div className="loader"></div>
         </div>
     )
 }

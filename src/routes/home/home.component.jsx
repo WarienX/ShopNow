@@ -1,7 +1,7 @@
 import CategoriesList from '../../components/categories-list/categories-list.component';
 import '../../app.style.scss';
 import { useEffect } from 'react';
-import { getCategoriesListAsync } from '../../store/categories/category.action';
+import { getCategoriesListStart } from '../../store/categories/category.action';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectCategoriesList, selectCategoriesLoadingState } from '../../store/categories/category.selector';
 import Spinner from '../../components/spinner/spinner.component';
@@ -13,7 +13,7 @@ const Home = () => {
   const isLoading = useSelector(selectCategoriesLoadingState);
 
   useEffect(() => {
-    dispatch(getCategoriesListAsync());
+    dispatch(getCategoriesListStart());
   },[dispatch]);
 
   return (

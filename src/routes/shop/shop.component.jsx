@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CategoriesPreview from '../categories-preview/categories-preview.component';
 import CategoriesItems from '../categories-items/categories-tems.component';
-import { getCategoriesListAsync } from '../../store/categories/category.action';
+import { getCategoriesListStart } from '../../store/categories/category.action';
 import { selectCategoriesLoadingState } from '../../store/categories/category.selector';
 import Spinner from '../../components/spinner/spinner.component';
 
@@ -13,7 +13,7 @@ const ShopNow = () => {
     const isLoading = useSelector(selectCategoriesLoadingState);
 
     useEffect(() => {
-        dispatch(getCategoriesListAsync());
+        dispatch(getCategoriesListStart());
     },[dispatch]);
 
     return (
