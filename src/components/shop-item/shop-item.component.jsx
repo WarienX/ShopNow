@@ -1,4 +1,4 @@
-import { addItemToCart } from '../../store/cart/cart.action';
+import { addItemToCart } from '../../store/cart/cart.reducer';
 import { selectCartItems } from '../../store/cart/cart.selector';
 import CustomButton from '../button/button.component';
 import './shop-item.style.scss';
@@ -12,7 +12,7 @@ const ShopItem = ({prod}) => {
     const addToCartListener = (prod) => {
         return () => {
             console.log(`Selected item ${prod.name}`);
-            dispatch(addItemToCart(cartItems, prod));
+            dispatch(addItemToCart({cartItemsList: cartItems, item: prod}));
             window.scrollTo(0, 0);
         }
     }

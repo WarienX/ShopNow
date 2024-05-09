@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import CustomButton from '../button/button.component';
 import CartListItems from '../cart-list-items/cart-list-items.component';
 import './cart-dropdown.style.scss';
-import { setIsCartOpen } from '../../store/cart/cart.action';
+import { setIsCartOpen } from '../../store/cart/cart.reducer';
 import { useDispatch } from 'react-redux';
 
 const CartDropdown = () => {

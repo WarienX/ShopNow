@@ -1,7 +1,7 @@
 import { createAction } from "../../utils/reducer/reducer.utils"
 import { CART_ACTION_TYPES } from './cart.types';
 
-export const addToCart = (cartItems, item) => {
+/* export const addToCart = (cartItems, item) => {
     console.log(`Add To cart item ${JSON.stringify(item)}`);
     console.log(`cart item length ${JSON.stringify(cartItems.length)}`);
 
@@ -92,4 +92,4 @@ export const deleteItemFromCart = (cartItemsList, item, deleteItem) => {
     const newCartItems = deleteItems(cartItemsList, item, deleteItem);
     const { cartLen, totalAmount } = getCartLength(newCartItems)
     return createAction(CART_ACTION_TYPES.UPDATE_CART,{ cartItems: newCartItems, cartLength: cartLen, cartTotal: totalAmount });
-}
+} */

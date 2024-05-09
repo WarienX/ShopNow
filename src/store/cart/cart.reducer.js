@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { CART_ACTION_TYPES } from './cart.types';
 
 const CART_INIT_STATE = {
     isCartOpen: false,
@@ -42,18 +41,20 @@ export const addToCart = (cartItems, item) => {
 
     let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
     if (selItemPos >= 0) {
-        cartItems[selItemPos].quantity += 1;
-        return cartItems;
+        const selItem = cartItems[selItemPos];
+        return cartItems.map((item) => {
+            if (item.pk === selItem.pk) {
+                return {
+                    ...item,
+                    quantity: selItem.quantity + 1
+                }
+            } else {
+                return item
+            }
+        })
     } else {
-        const itemsList = setItemInCart(cartItems, item);
-        return itemsList;
+        return [...cartItems, {...item, quantity: 1}];
     }
-}
-
-const setItemInCart = (cartItems, item) => {
-    item.quantity = 1;
-    cartItems.push(item);
-    return cartItems;
 }
 
 const deleteItems = (cartItems, item, isDeleteItem) => {
@@ -68,8 +69,17 @@ const deleteCartItem = (cartItems, item) => {
     let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
     if (selItemPos >= 0) {
         if (cartItems[selItemPos].quantity > 1) {
-            cartItems[selItemPos].quantity -= 1;
-            return cartItems;
+            const selItem = cartItems[selItemPos];
+            return cartItems.map((item) => {
+                if (item.pk === selItem.pk) {
+                    return {
+                        ...item,
+                        quantity: selItem.quantity - 1
+                    }
+                } else {
+                    return item
+                }
+            })
         } else {
             let resp = prompt('Are you sure you want to delete this item? Y or N','N');
             if (resp.toLowerCase() === 'y') {
@@ -88,7 +98,9 @@ const deleteCartItem = (cartItems, item) => {
 const deleteItem = (cartItems, item) => {
     let selItemPos = cartItems.findIndex(cartitem => cartitem.pk === item.pk);
     if (selItemPos >= 0) {
-        cartItems.splice(selItemPos, 1);
+        const delItem = cartItems[selItemPos];
+        console.log(`Sel item ${JSON.stringify(delItem)}`);
+        return [...cartItems].filter(x => x.pk !== delItem.pk)
     } else {
         alert('Item not found');
     }
@@ -114,26 +126,3 @@ const getCartLength = (cartItems) => {
 }
 
 export const cartReducer = cartSlice.reducer
-
-/* export const cartReducer = ( state = CART_INIT_STATE, action ) => {
-    // console.log(`Dispatched action ${JSON.stringify(action)}`);
-    const { type, payload } = action;
-
-    switch(type) {
-        case CART_ACTION_TYPES.SET_CART_OPEN:
-            return {
-                ...state,
-                isCartOpen: payload
-            }
-        case CART_ACTION_TYPES.UPDATE_CART:
-            const {cartItems, cartLength, cartTotal} = payload
-            return {
-                ...state,
-                cartItems,
-                cartLength,
-                cartTotal
-            }
-        default:
-            return state;
-    }
-} */

@@ -1,6 +1,6 @@
 import './cart-icon.style.scss';
 import { ReactComponent as ShoppingIcon } from '../../assets/shopping-cart.svg';
-import { setIsCartOpen } from '../../store/cart/cart.action';
+import { setIsCartOpen } from '../../store/cart/cart.reducer';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectCartLength, selectIsCartOpen } from '../../store/cart/cart.selector';
 
