@@ -2,6 +2,7 @@ import CheckoutItem from '../checkout-item/checkout-item.component';
 import './checkout.style.scss';
 import { useSelector } from 'react-redux';
 import { selectCartItems, selectCartTotal } from '../../store/cart/cart.selector';
+import PaymentForm from '../payment-form/payment-form.component';
 
 const Checkout = () => {
 
