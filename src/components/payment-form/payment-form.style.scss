@@ -1,0 +1,26 @@
+.payment-container {
+    background-color: lavender;
+    border-radius: 5px;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-container .StripeElement {
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    width: 50%;
+    margin: 0px auto;
+}
+.btn {
+    width: 50%;
+    margin: 10px auto 0px;
+}
+
+.btn.pay-now {
+    background-color: goldenrod;
+    color: white;
+}

@@ -23,6 +23,7 @@ const Checkout = () => {
                     }
                 </div>
                 <div className='total'>Total: ₹{cartTotal}</div>
+                <PaymentForm />
             </div>
             <div className='col-md-1'></div>
         </div>
