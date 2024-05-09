@@ -4,8 +4,6 @@ import './index.scss';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter } from 'react-router-dom';
-// import { ProductsProvider } from './contexts/products.context';
-// import { CartProvider } from './contexts/cart.context';
 
 import { Provider } from 'react-redux';
 import { persistor, store } from './store/store'
@@ -17,11 +15,7 @@ root.render(
     <Provider store={store}>
       <PersistGate persistor={persistor}>
         <BrowserRouter>
-            {/* <ProductsProvider> */}
-              {/* <CartProvider> */}
-                <App />
-              {/* </CartProvider> */}
-            {/* </ProductsProvider> */}
+          <App />
         </BrowserRouter>
       </PersistGate>
     </Provider>
